@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "From-scratch Causal Transformer LM (RoPE, RMSNorm, SwiGLU) with MHA vs MQA vs GQA vs DeepSeek-V2 MLA ablation and KV-Cache / FLOPs benchmarking."
 readme = "README.md"
 authors = [
-    { name = "Alioukun221", email = "bmouhamadoualiou@ept.edu.sn" }
+    { name = "Alioukun221", email = "bmouhamadoualiou@ept.sn" }
 ]
 requires-python = ">=3.12"
 dependencies = [
@@ -17,6 +17,11 @@ dependencies = [
     "torch>=2.15.0",
     "tqdm>=4.70.1",
 ]
+
+[project.scripts]
+tfs-prepare = "transformer_from_scratch.data.prepare:main"
+tfs-train = "transformer_from_scratch.train.trainer:main"
+tfs-bench = "transformer_from_scratch.benchmark.kv_flops_bench:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

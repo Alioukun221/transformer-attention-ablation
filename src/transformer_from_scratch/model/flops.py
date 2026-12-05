@@ -1,4 +1,4 @@
-"""Analytical Parameter, FLOPs, and Roofline Arithmetic Intensity accounting.
+r"""Analytical Parameter, FLOPs, and Roofline Arithmetic Intensity accounting.
 
 Follows standard matrix-multiplication FLOP conventions ($2mnk$ FLOPs for an
 $(m \times k) \times (k \times n)$ GEMM) from Kaplan et al. (2020), Hoffmann et al. (2022,

@@ -10,6 +10,11 @@ from transformer_from_scratch.attention import (
     build_attention,
     build_layer_cache,
 )
+from transformer_from_scratch.benchmark import (
+    BenchmarkRecord,
+    build_ablation_configs,
+    run_kv_flops_benchmark,
+)
 from transformer_from_scratch.config import (
     DataConfig,
     ExperimentConfig,
@@ -48,6 +53,7 @@ from transformer_from_scratch.train import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "BenchmarkRecord",
     "CausalSelfAttention",
     "DataConfig",
     "ExperimentConfig",
@@ -68,6 +74,7 @@ __all__ = [
     "TransformerBlock",
     "TransformerLM",
     "apply_rotary_emb",
+    "build_ablation_configs",
     "build_adamw_optimizer",
     "build_attention",
     "build_layer_cache",
@@ -79,5 +86,6 @@ __all__ = [
     "estimate_decode_step_flops",
     "estimate_prefill_flops",
     "resolve_device_and_dtype",
+    "run_kv_flops_benchmark",
     "set_reproducible_seed",
 ]
