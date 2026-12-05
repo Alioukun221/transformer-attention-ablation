@@ -1,6 +1,6 @@
 # Mathematical & Empirical Analysis of KV-Cache Compression in Causal Transformers: MHA vs. MQA vs. GQA vs. DeepSeek-V2 MLA
 
-**Author**: Mouhamadou Aliou Barry (`Alioukun221`)
+**Author**: Mouhamadou Aliou Ba (`Alioukun221`)
 
 ---
 
@@ -120,13 +120,18 @@ All runs use the GPT-2 BPE vocabulary (`tiktoken`, padded to $V = 50{,}304 = 786
    - Backbone: $d_{\text{model}} = 512, N = 8, n_h = 8, d_h = 64, d_{ff} = 1408$ (`configs/fineweb_edu/*.yaml`).
    - Direct long-context scaling evaluation between `gqa_2048.yaml` and `mla_2048.yaml` under an identical effective token budget ($65{,}536$ tokens/step via gradient accumulation).
 
-### Validation Perplexity Results Table (To Populate Post-Training)
+### Validation Perplexity Results (`TinyStories`, $L = 512$, Apple M1 Pro MPS `BF16`, 1,500 Steps / 24.6M Tokens)
 
-| Corpus | Context $L$ | MHA Val PPL | GQA Val PPL | MLA Val PPL | MQA Val PPL |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `TinyStories` | 512 | *pending run* | *pending run* | *pending run* | *pending run* |
-| `FineWeb-Edu` | 1024 | *pending run* | *pending run* | *pending run* | *pending run* |
-| `FineWeb-Edu` | 2048 | — | *pending run* | *pending run* | — |
+| Mechanism | Total / Non-Emb Params | KV-Cache ($B=1, L=512$, BF16) | Compression vs. MHA | Decode AI (FLOPs/B) | Val Loss (nats) | Val Perplexity | Val Bits/Tok | Throughput (tok/s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **MHA** ($n_{kv}=6$) | 29.94M / 10.62M | 4.50 MB | **1.00x** | 1.00 | **2.0336** | **7.64** | **2.934** | 4,876 |
+| **MQA** ($n_{kv}=1$) | 28.46M / 9.15M | **0.75 MB** | **6.00x** | 6.00 | 2.0462 | 7.74 | 2.952 | 4,727 |
+| **GQA** ($n_{kv}=2$) | 28.76M / 9.44M | 1.50 MB | **3.00x** | 3.00 | *in progress* | *in progress* | *in progress* | — |
+| **MLA** ($d_c=96, d_h^R=32$) | 29.13M / 9.81M | **0.75 MB** | **6.00x** | **10.50** | *in progress* | *in progress* | *in progress* | — |
+
+![TinyStories Empirical Convergence](figures/tinystories_convergence.png)
+
+**Preliminary Empirical Observation (MHA vs. MQA)**: Compressing all 6 Key-Value heads into a single shared KV head (`MQA`) reduces the KV-cache memory footprint by **6.00x** (`4.50 MB` $\to$ `0.75 MB`) and cuts attention parameters by **41.7%** (`3.54M` $\to$ `2.06M`), while incurring a measurable validation perplexity penalty of **$+0.10$ PPL** (`7.641` $\to$ `7.739`, $+0.0127$ nats/token consistently across steps $100$–$1500$). The remaining runs (**GQA** and **DeepSeek-V2 MLA**, which matches MQA's exact `0.75 MB` KV-cache budget while preserving multi-head latent expressivity) evaluate how much of this capacity gap is recovered.
 
 ---
 

@@ -37,6 +37,21 @@ See the full mathematical derivations and Roofline analysis in [`report/ablation
 
 ---
 
+## Empirical Convergence Results (`TinyStories`, $L=512$, Apple M1 Pro MPS `BF16`)
+
+Trained for $1{,}500$ steps ($24.6\text{M}$ tokens, $16{,}384\text{ tokens/step}$) on `roneneldan/TinyStories` ($d_{\text{model}}=384, N=6, n_h=6, d_h=64$):
+
+| Mechanism | Total / Non-Emb Params | KV-Cache ($B=1, L=512$) | Compression | Decode AI | Val Loss | Val PPL | Val Bits/Tok |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **MHA** ($n_{kv}=6$) | 29.94M / 10.62M | 4.50 MB | **1.00x** | 1.00 FLOP/B | **2.0336** | **7.64** | **2.934** |
+| **MQA** ($n_{kv}=1$) | 28.46M / 9.15M | **0.75 MB** | **6.00x** | 6.00 FLOPs/B | 2.0462 | 7.74 | 2.952 |
+| **GQA** ($n_{kv}=2$) | 28.76M / 9.44M | 1.50 MB | **3.00x** | 3.00 FLOPs/B | *scheduled* | *scheduled* | *scheduled* |
+| **MLA** ($d_c=96, d_h^R=32$) | 29.13M / 9.81M | **0.75 MB** | **6.00x** | **10.50 FLOPs/B** | *scheduled* | *scheduled* | *scheduled* |
+
+![TinyStories Empirical Convergence](report/figures/tinystories_convergence.png)
+
+---
+
 ## Repository Structure
 
 ```text
