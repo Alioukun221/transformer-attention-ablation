@@ -23,6 +23,15 @@ from transformer_from_scratch.layers import (
     SwiGLU,
     apply_rotary_emb,
 )
+from transformer_from_scratch.model import (
+    FlopsBreakdown,
+    TransformerBlock,
+    TransformerLM,
+    count_parameters_breakdown,
+    decode_attention_arithmetic_intensity,
+    estimate_decode_step_flops,
+    estimate_prefill_flops,
+)
 
 __version__ = "0.1.0"
 
@@ -30,6 +39,7 @@ __all__ = [
     "CausalSelfAttention",
     "DataConfig",
     "ExperimentConfig",
+    "FlopsBreakdown",
     "KVCache",
     "LatentLayerCache",
     "LayerKVCache",
@@ -40,8 +50,14 @@ __all__ = [
     "StandardLayerCache",
     "SwiGLU",
     "TrainConfig",
+    "TransformerBlock",
+    "TransformerLM",
     "apply_rotary_emb",
     "build_attention",
     "build_layer_cache",
     "compute_swiglu_hidden_dim",
+    "count_parameters_breakdown",
+    "decode_attention_arithmetic_intensity",
+    "estimate_decode_step_flops",
+    "estimate_prefill_flops",
 ]
