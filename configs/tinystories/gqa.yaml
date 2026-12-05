@@ -1,0 +1,46 @@
+# TinyStories Validation Suite — Grouped-Query Attention (GQA, g=3 groups, 3x KV-Cache Compression)
+model:
+  vocab_size: 50304
+  d_model: 384
+  n_layers: 6
+  n_heads: 6
+  attention_type: gqa
+  n_kv_heads: 2
+  multiple_of: 64
+  max_seq_len: 512
+  rope_theta: 10000.0
+  norm_eps: 1.0e-6
+  dropout: 0.0
+  tie_embeddings: true
+  bias: false
+
+data:
+  dataset_name: tinystories
+  data_dir: data/tinystories
+  tokenizer_name: gpt2
+  seq_len: 512
+  num_workers: 0
+
+train:
+  batch_size: 16
+  grad_accum_steps: 2
+  max_steps: 1500
+  warmup_steps: 150
+  learning_rate: 5.0e-4
+  min_lr: 5.0e-5
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 100
+  eval_steps: 25
+  log_interval: 10
+  save_interval: 500
+  checkpoint_dir: checkpoints
+  device: auto
+  dtype: auto
+  compile_model: false
+  seed: 42
+  mlflow_tracking_uri: sqlite:///mlflow.db
+  mlflow_experiment_name: tinystories-attention-ablation
+  run_name: tinystories_gqa_L512

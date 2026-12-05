@@ -37,6 +37,13 @@ from transformer_from_scratch.model import (
     estimate_decode_step_flops,
     estimate_prefill_flops,
 )
+from transformer_from_scratch.train import (
+    Trainer,
+    build_adamw_optimizer,
+    cosine_lr_schedule,
+    resolve_device_and_dtype,
+    set_reproducible_seed,
+)
 
 __version__ = "0.1.0"
 
@@ -57,15 +64,20 @@ __all__ = [
     "StandardLayerCache",
     "SwiGLU",
     "TrainConfig",
+    "Trainer",
     "TransformerBlock",
     "TransformerLM",
     "apply_rotary_emb",
+    "build_adamw_optimizer",
     "build_attention",
     "build_layer_cache",
     "compute_swiglu_hidden_dim",
+    "cosine_lr_schedule",
     "count_parameters_breakdown",
     "create_dataloader",
     "decode_attention_arithmetic_intensity",
     "estimate_decode_step_flops",
     "estimate_prefill_flops",
+    "resolve_device_and_dtype",
+    "set_reproducible_seed",
 ]
