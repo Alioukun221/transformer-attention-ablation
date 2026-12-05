@@ -1,0 +1,41 @@
+[project]
+name = "transformer-from-scratch"
+version = "0.1.0"
+description = "From-scratch Causal Transformer LM (RoPE, RMSNorm, SwiGLU) with MHA vs MQA vs GQA vs DeepSeek-V2 MLA ablation and KV-Cache / FLOPs benchmarking."
+readme = "README.md"
+authors = [
+    { name = "Alioukun221", email = "bmouhamadoualiou@ept.edu.sn" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+    "matplotlib>=3.11.2",
+    "mlflow>=3.18.0",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0.4",
+    "tiktoken>=0.14.0",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
