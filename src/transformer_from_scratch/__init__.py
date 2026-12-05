@@ -17,6 +17,11 @@ from transformer_from_scratch.config import (
     TrainConfig,
     compute_swiglu_hidden_dim,
 )
+from transformer_from_scratch.data import (
+    GPT2Tokenizer,
+    MemmapTokenDataset,
+    create_dataloader,
+)
 from transformer_from_scratch.layers import (
     RMSNorm,
     RotaryEmbedding,
@@ -40,9 +45,11 @@ __all__ = [
     "DataConfig",
     "ExperimentConfig",
     "FlopsBreakdown",
+    "GPT2Tokenizer",
     "KVCache",
     "LatentLayerCache",
     "LayerKVCache",
+    "MemmapTokenDataset",
     "ModelConfig",
     "MultiHeadLatentAttention",
     "RMSNorm",
@@ -57,6 +64,7 @@ __all__ = [
     "build_layer_cache",
     "compute_swiglu_hidden_dim",
     "count_parameters_breakdown",
+    "create_dataloader",
     "decode_attention_arithmetic_intensity",
     "estimate_decode_step_flops",
     "estimate_prefill_flops",
