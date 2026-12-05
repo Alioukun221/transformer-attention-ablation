@@ -11,20 +11,20 @@ wheels/
 # Virtual environments
 .venv/
 
-# Datasets & tokenized shards
-data/
+# Datasets & tokenized shards (root-anchored)
+/data/
 *.bin
 *.idx
 
-# Checkpoints & model weights
-checkpoints/
+# Checkpoints & model weights (root-anchored)
+/checkpoints/
 *.pt
 *.pth
 *.safetensors
 
-# MLflow tracking & local databases
-mlruns/
-mlartifacts/
+# MLflow tracking & local databases (root-anchored)
+/mlruns/
+/mlartifacts/
 mlflow.db
 mlflow.db-journal
 
